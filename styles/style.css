@@ -1,6 +1,6 @@
 /* Modern sci-fi: a cold, precise console rather than a neon one. Every section
    is a tiled pane holding a command and its output, the career is a real git
-   graph, and the hero is a signal line fanning out into waves. Boxes are plain
+   graph, and the hero is a strange attractor built from particles. Boxes are plain
    opaque 1px lines with no clipping or entrance animation: anything more made
    thin borders shimmer during scrolling. Orange is the signal, teal
    marks what is live or operable, and only the signal may glow. */
@@ -89,7 +89,7 @@ img { display: block; }
     background: radial-gradient(50% 50% at 84% 56%, rgba(253, 137, 37, 0.08), transparent 72%);
 }
 
-.waves {
+.field {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -104,6 +104,24 @@ img { display: block; }
     margin: 0 auto;
     padding: 56px var(--gutter);
 }
+
+/* The third prompt runs the particles: its output is the list of shapes. */
+.sim { margin-top: 44px; }
+.sim .out { margin: 0; }
+
+.shapes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+
+.shapes button {
+    padding: 3px 9px;
+    border: 1px solid var(--edge);
+    background: var(--bg);
+    color: var(--ink-dim);
+    font: inherit;
+    cursor: pointer;
+}
+
+.shapes button:hover { color: var(--live); }
+.shapes button[aria-pressed="true"] { border-color: var(--live); color: var(--live); }
 
 .out {
     font-size: 0.8125rem;
@@ -618,14 +636,15 @@ img { display: block; }
         background: radial-gradient(70% 34% at 50% 80%, rgba(253, 137, 37, 0.1), transparent 72%);
     }
 
-    /* The waves get their own band under the headline, short enough that the
-       about pane and its portrait still show on the first screen. */
+    /* The particles get their own band under the headline, short enough that the
+       about pane and its portrait still show on the first screen. The canvas covers
+       the whole hero so scattered particles are not cut off at the band's edge;
+       ::after only tells scripts/field.js how tall the band is. */
     .hero { --band: min(58vw, 300px); }
+    .hero::after { content: ''; position: absolute; height: var(--band); visibility: hidden; }
 
-    .waves {
-        inset: auto 0 0 0;
-        height: var(--band);
-    }
+    /* Tapping the particles works; picking a shape is left to the command line. */
+    .sim { display: none; }
 
     .hero-inner { padding: 28px var(--gutter) calc(var(--band) + 8px); }
 
