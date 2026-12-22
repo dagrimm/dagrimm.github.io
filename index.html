@@ -234,7 +234,7 @@
         <pre class="shell-out" role="status" hidden></pre>
     </form>
 
-    <script src="scripts/field.js?v=1"></script>
+    <script src="scripts/field.js?v=2"></script>
     <script>
         (function () {
             var root = document.documentElement;
@@ -357,10 +357,11 @@
 
             /* ---- The field (scripts/field.js): the prompt and the buttons both pick a shape ---- */
             var simButtons = document.querySelectorAll('.sim button');
-            function sim(name) {
-                window.field.set(name);
+            function press(name) {
                 simButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === name)); });
             }
+            function sim(name) { window.field.set(name); press(name); }
+            if (window.field) { press(window.field.first); }
             simButtons.forEach(function (b) {
                 b.addEventListener('click', function () { sim(b.value); });
             });

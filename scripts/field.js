@@ -7,7 +7,7 @@
      3. scene   particles are drawn as small lenses into an HDR buffer that decays, leaving trails
      4. bloom   two blurred copies, then tone mapping onto the page
 
-   Exposes window.field = { names, count, set(name), kick() }, or nothing without WebGL2. */
+   Exposes window.field = { names, count, first, set(name), kick() }, or nothing without WebGL2. */
 (function () {
     'use strict';
 
@@ -342,7 +342,9 @@
 
     /* ---- State ---- */
 
-    var system = SYSTEMS.lorenz, portrait = false, form = 0, releaseAt = Infinity;
+    /* Phones have no shape buttons, and Thomas reads best at that size. */
+    var first = phone.matches ? 'thomas' : 'lorenz';
+    var system = SYSTEMS[first], portrait = false, form = 0, releaseAt = Infinity;
     var spin = system.yaw, tilt = system.tilt, lean = [0, 0], facing = 0;
     var clock = 0, width = 0, height = 0, pixel = 1, radius = 1, stage = [1, 1, 0, 0];
     var pointer = { x: 9, y: 9, vx: 0, vy: 0, aimX: 0, aimY: 0, seen: 0 };
@@ -615,6 +617,7 @@
     window.field = {
         names: Object.keys(SYSTEMS).concat('david'),
         count: COUNT,
+        first: first,
         set: function (name) {
             chosen = true;
             releaseAt = Infinity;
